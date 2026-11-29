@@ -7,7 +7,7 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tower Survivor · Aram Shakhbandaryan</title>
-<meta name="description" content="Tower Survivor: one tower against a horde, for iPhone, iPad and Mac. A rebuild of a Warcraft III custom map, made in seven weeks with Claude Code: 1,010 commits, 271 tests, up to eight players online.">
+<meta name="description" content="Tower Survivor: one tower against a horde, for iPhone, iPad and Mac. Inspired by Warcraft III, made in seven weeks with Claude Code: 1,010 commits, 271 tests, up to eight players online.">
 <link rel="canonical" href="https://aramshakh.com/projects/tower-survivor/">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tower Survivor">
-<meta property="og:description" content="Tower Survivor: one tower against a horde, for iPhone, iPad and Mac. A rebuild of a Warcraft III custom map, made in seven weeks with Claude Code: 1,010 commits, 271 tests, up to eight players online.">
+<meta property="og:description" content="Tower Survivor: one tower against a horde, for iPhone, iPad and Mac. Inspired by Warcraft III, made in seven weeks with Claude Code: 1,010 commits, 271 tests, up to eight players online.">
 <meta property="og:url" content="https://aramshakh.com/projects/tower-survivor/">
 <meta property="og:image" content="https://aramshakh.com/assets/projects/tower-survivor-horde.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +46,7 @@
     <p class="post-date">2026 to now · in beta</p>
       <img class="headshot" src="/assets/projects/tower-survivor-icon.png" alt="Tower Survivor app icon: a stone tower under a shield dome, arrows and fireballs coming at it" width="132" height="132">
 
-      <p>I have played Warcraft III for twenty-three years. One of the custom maps people still play on it is Tower Survivors: you get a single tower that cannot move, the horde walks in from every side, and the only thing you decide is where the gold goes. Somebody else designed that map, and I have not improved on the idea. In October 2026 I started rebuilding it as a game that stands on its own, in Swift, for the Mac, the iPhone and the iPad.</p>
+      <p>Tower Survivor is a game about a single tower that cannot move. The horde walks in from every side, and the only thing you decide is where the gold goes. It is inspired by Warcraft III, which I have played for twenty-three years. I started building it in October 2026, in Swift, for the Mac, the iPhone and the iPad.</p>
 
       <figure class="shot">
         <video src="/assets/projects/tower-survivor-trailer.mp4" poster="/assets/projects/tower-survivor-poster.jpg" controls playsinline preload="metadata" width="1280" height="720"></video>
@@ -74,7 +74,7 @@
       <h2>How it was built</h2>
       <p>The first commit is dated 8 October 2026. Seven weeks later the main branch had 1,010 commits, about 34,000 lines of Swift and 271 tests, and 831 of those commits were written with Claude Code. I ran it the way a small studio runs: one long session owned the mechanics, another the interface, another the animation, another the marketing, and one acted as art director and reviewed the others' work before any of it reached me.</p>
       <p>Two decisions kept that from falling apart. The rules sit in a core that knows nothing about the screen, with every number in a JSON file and every random roll drawn from a seeded stream, so a whole run can be replayed and tested without drawing a single frame. And the art went through one gate at a time: each unit is a pixel-art sprite drawn in eight directions, 32 frames to an animation, and I approved every one of them as a zoomed GIF before it went into the game. I tried 3D units first and threw them out. Only the tower stayed 3D.</p>
-      <p>Where the original map had bugs, I fixed them. Everywhere else it plays the way the original does, down to buying on hotkeys in the middle of a wave.</p>
+      <p>The gameplay and every asset in it were made for this game. On the Mac you buy on hotkeys in the middle of a wave, which is where the late game gets decided.</p>
 
       <h2>Where it is</h2>
       <p>Version 0.7 went up to TestFlight on 25 November 2026 under the name Tower Survivor Classic, because the plain name was already taken on the App Store. It is not released yet. The multiplayer runs through a small relay server that I host myself.</p>
