@@ -699,3 +699,7 @@ footer {
   .facts { font-size: 15.5px; }
   .facts td { white-space: normal; }
 }
+
+/* two portrait photographs side by side, also on a phone */
+.pair.photos { grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair.photos img { aspect-ratio: 3 / 4; object-fit: cover; padding: 0; }
