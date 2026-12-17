@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><title>Какую деку вы бы отправили?</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF9F5;--surface:#F2EFE7;--ink:#14130E;--soft:#5E584D;--line:#DDD7CA;--accent:#A94E2A}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.45 Geist,system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding:20px;align-items:start}
+#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#stage button{all:unset;display:block;position:relative;cursor:zoom-in;aspect-ratio:16/9;background:#E4DFD3;border-radius:6px;overflow:hidden}
+#stage img{width:100%;height:100%;object-fit:contain;display:block}
+#stage div{display:grid;gap:4px}#stage span{font-weight:500;line-height:20px;color:var(--soft)}
+aside{display:grid;gap:16px;position:sticky;top:20px}h1{font-size:26px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0}p{margin:0}.soft{color:var(--soft)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}aside button{font:500 17px Geist,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 10px;cursor:pointer}
+aside button:hover{border-color:var(--ink)}aside button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}#next{background:var(--accent);color:#fff;border-color:var(--accent)}#next:disabled{opacity:.45;cursor:default}
+aside .link{background:none;border:0;padding:6px 0;color:var(--soft);text-decoration:underline;font-weight:400}
+label{display:grid;gap:6px}textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:130px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}progress{width:100%;height:8px;accent-color:var(--accent)}#err{color:#9C3A22;font-weight:500}
+.nav{display:flex;justify-content:space-between}
+dialog{border:0;padding:0;background:#000;width:100vw;height:100vh;max-width:none;max-height:none}dialog::backdrop{background:#000}dialog img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){main{padding:14px}#stage{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}#hello{max-width:560px;margin:12vh auto 0;padding:20px;display:grid;gap:18px}#hello h1{font-size:34px}#hello input{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}#hello button{font:500 17px Geist,system-ui,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:15px;cursor:pointer}#herr{color:#9C3A22;font-weight:500}
+</style></head><body><form id="hello" hidden><h1>Какую деку вы бы отправили инвестору?</h1>
+<p>Вы увидите 31 деку, по несколько слайдов из каждой. На каждую один ответ: отправили бы или нет, и почему.</p>
+<p>Ответы сохраняются сразу. Можно закрыть страницу и вернуться позже в этом же браузере.</p>
+<label>Ваше имя<input id="name" autocomplete="name" maxlength="60" required></label><button>Начать</button>
+<p class="soft">Ваше имя и ответы увидит Арам.</p><p id="herr" role="alert"></p></form><main hidden><div id="stage"></div><aside>
+<div><p class="soft" id="count"></p><progress id="bar" value="0"></progress></div>
+<h1>Отправили бы инвестору деку, сделанную так?</h1><p class="soft">Чужой бизнес не оценивайте. Смотрите, как сделано: вид и подача.</p>
+<div class="row"><button type="button" id="yes" aria-pressed="false">Отправил бы</button><button type="button" id="no" aria-pressed="false">Не отправил бы</button></div>
+<label>Почему? Можно по номерам слайдов<textarea id="why"></textarea></label>
+<button type="button" id="next" disabled>Дальше</button><p id="err" role="alert"></p>
+<p class="soft"><span id="who"></span> <button type="button" class="link" id="notme">Это не я</button></p>
+<div class="nav"><button type="button" class="link" id="back">Назад</button><button type="button" class="link" id="broken">Слайды не видны</button></div>
+</aside></main><dialog id="big"><img alt=""></dialog>
+<script>
+const API="https://decato.ai:8443/decks-067a87cf/",$=i=>document.getElementById(i);let cards,labels,i,v,z=0,mem={};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return mem[k]||null}},set:(k,x)=>{mem[k]=x;try{localStorage.setItem(k,x)}catch{}},del:k=>{delete mem[k];try{localStorage.removeItem(k)}catch{}}};
+const tok=()=>ls.get("deck-token")||"",draft=()=>"deck-draft-"+tok().slice(0,8)+"-"+cards[i].id;
+const zoom=n=>{const s=cards[i].slides;z=(n+s.length)%s.length;$("big").firstChild.src=s[z];if(!$("big").open)$("big").showModal()};
+$("big").onclick=()=>$("big").close();document.addEventListener("keydown",e=>{if($("big").open&&e.key==="ArrowRight")zoom(z+1);if($("big").open&&e.key==="ArrowLeft")zoom(z-1)});
+function pick(x){v=x;$("yes").setAttribute("aria-pressed",x==="yes");$("no").setAttribute("aria-pressed",x==="no");$("next").disabled=!x}
+function show(){$("err").textContent="";scrollTo(0,0);
+ if(i>=cards.length){const left=cards.filter(c=>!labels[c.id]).length;$("stage").replaceChildren();document.querySelector("aside").innerHTML=left?"<h1>Осталось дек: "+left+"</h1><button type='button' onclick='location.reload()'>Вернуться к ним</button>":"<h1>Готово, все "+cards.length+"</h1><p>Спасибо! Ответы сохранены, страницу можно закрыть.</p>";return}
+ const c=cards[i],l=labels[c.id]||{};$("count").textContent="Дека "+(i+1)+" из "+cards.length;$("bar").max=cards.length;$("bar").value=Object.keys(labels).length;$("why").value=ls.get(draft())??l.why??"";pick(l.verdict==="broken"?null:l.verdict||null);$("back").style.visibility=i?"visible":"hidden";
+ $("stage").replaceChildren(...c.slides.map((s,n)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Слайд "+(n+1)+", открыть крупно");const m=new Image();m.alt="";m.src=s;m.onerror=()=>$("err").textContent="Слайд "+(n+1)+" не загрузился.";const t=document.createElement("span");t.textContent=n+1;b.append(m);b.onclick=()=>zoom(n);const w=document.createElement('div');w.append(t,b);return w}))}
+async function save(verdict){const c=cards[i],b={id:c.id,verdict,why:$("why").value.trim()};
+ try{const r=await fetch(API+"save",{method:"POST",headers:{"content-type":"application/json","x-token":tok()},body:JSON.stringify(b)});if(!r.ok)throw 0;ls.del(draft());labels[c.id]=b;i++;show()}catch{$("err").textContent="Не сохранилось. Нажмите ещё раз."}}
+$("yes").onclick=()=>pick("yes");$("no").onclick=()=>pick("no");$("next").onclick=()=>v&&save(v);$("broken").onclick=()=>save("broken");$("back").onclick=()=>{i--;show()};
+$("why").oninput=()=>ls.set(draft(),$("why").value);
+$("notme").onclick=()=>{ls.del("deck-token");location.reload()};
+const hello=()=>{$("hello").hidden=false;document.querySelector("main").hidden=true;$("name").focus()};
+async function begin(){if(!tok())return hello();let r;try{r=await fetch(API+"data",{headers:{"x-token":tok()}})}catch{hello();$("herr").textContent="Нет связи с сервером. Обновите страницу или откройте её с мобильного интернета.";return}
+ if(!r.ok)return hello();const d=await r.json();cards=d.cards.map(c=>({id:c.id,slides:c.slides.map(s=>API+s)}));labels=d.labels;$("who").textContent="Отвечает: "+d.name+".";$("hello").hidden=true;document.querySelector("main").hidden=false;i=cards.findIndex(c=>!labels[c.id]);if(i<0)i=cards.length;show()}
+$("hello").onsubmit=async e=>{e.preventDefault();const b=$("hello").querySelector("button");b.disabled=true;$("herr").textContent="";
+ try{const r=await fetch(API+"start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:$("name").value})});if(!r.ok)throw 0;ls.set("deck-token",(await r.json()).token);await begin()}catch{$("herr").textContent="Не получилось. Нажмите ещё раз или откройте страницу с мобильного интернета."}b.disabled=false};
+begin();
+</script></body></html>
